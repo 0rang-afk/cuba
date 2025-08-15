@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMERIT System - Politeknik Mersing</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+        }
+        
+        .login-box h1 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .login-box button:hover {
+            background-color: var(--primary);
+        }
+        
+        .role-selector {
+            display: flex;
+            margin: 15px 0;
+        }
+        
+        .role-selector button {
+            flex: 1;
+            padding: 10px;
+            background-color: #ddd;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .role-selector button.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+        }
+        
+        .header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logout-btn {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            height: calc(100vh - 70px);
+            position: fixed;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .sidebar-menu li:hover, .sidebar-menu li.active {
+            background-color: var(--light);
+            color: var(--secondary);
+        }
+        
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            background-color: var(--light);
+            min-height: calc(100vh - 70px);
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th, table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table th {
+            background-color: var(--light);
+            font-weight: 600;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .badge-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .badge-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .badge-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        /* Admin specific styles */
+        .admin-view .club-selector {
+            margin-bottom: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <h1>DEMERIT System</h1>
+            <p>Politeknik Mersing</p>
+            
+            <div class="role-selector">
+                <button id="clubRoleBtn" class="active">Club President/Advisor</button>
+                <button id="adminRoleBtn">Admin (HEP)</button>
+            </div>
+            
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button id="loginBtn">Login</button>
+        </div>
+    </div>
+    
+    <!-- Club Dashboard -->
+    <div class="dashboard" id="clubDashboard">
+        <div class="header">
+            <h1>DEMERIT System - Club Management</h1>
+            <div class="user-info">
+                <span>Welcome, <strong id="clubUserName">Club Advisor</strong></span>
+                <button class="logout-btn" id="clubLogoutBtn">Logout</button>
+            </div>
+        </div>
+        
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="active" data-section="dashboard">Dashboard</li>
+                <li data-section="demerits">Demerit Records</li>
+                <li data-section="add-demerit">Add Demerit</li>
+                <li data-section="reports">Reports</li>
+            </ul>
+        </div>
+        
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <div class="dashboard-section" id="clubDashboardSection">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Club Overview</div>
+                    </div>
+                    <div>
+                        <p>Club: <strong id="clubNameDisplay">Kelab Komputer</strong></p>
+                        <p>Total Members: <strong>45</strong></p>
+                        <p>Active Demerit Cases: <strong>3</strong></p>
+                        <p>Students Near Threshold: <strong>2</strong></p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Recent Demerits</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Date</th>
+                                <th>Violation</th>
+                                <th>Points</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ali bin Ahmad (25DDT23F1001)</td>
+                                <td>15/06/2024</td>
+                                <td>Late attendance</td>
+                                <td>5</td>
+                                <td><span class="badge badge-warning">Warning</span></td>
+                            </tr>
+                            <tr>
+                                <td>Siti binti Rahman (25DDT23F1002)</td>
+                                <td>10/06/2024</td>
+                                <td>Uniform violation</td>
+                                <td>10</td>
+                                <td><span class="badge badge-danger">Critical</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Demerit Records Section -->
+            <div class="dashboard-section" id="clubDemeritsSection" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">All Demerit Records</div>
+                        <div>
+                            <input type="text" placeholder="Search student..." id="demeritSearch">
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Total Points</th>
+                                <th>Last Violation</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="demeritRecordsBody">
+                            <!-- Filled by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Add Demerit Section -->
+            <div class="dashboard-section" id="clubAddDemeritSection" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Add New Demerit</div>
+                    </div>
+                    <div>
+                        <div class="form-group">
+                            <label for="studentSelect">Select Student</label>
+                            <select id="studentSelect" class="form-control">
+                                <option value="">-- Select Student --</option>
+                                <option value="1001">Ali bin Ahmad (25DDT23F1001)</option>
+                                <option value="1002">Siti binti Rahman (25DDT23F1002)</option>
+                                <option value="1003">Ahmad bin Ismail (25DDT23F1003)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="violationType">Violation Type</label>
+                            <select id="violationType" class="form-control">
+                                <option value="">-- Select Violation --</option>
+                                <option value="late">Late Attendance (5 points)</option>
+                                <option value="uniform">Uniform Violation (10 points)</option>
+                                <option value="disrespect">Disrespectful Behavior (15 points)</option>
+                                <option value="absent">Unauthorized Absence (20 points)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="demeritDate">Date of Violation</label>
+                            <input type="date" id="demeritDate" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="demeritDescription">Description</label>
+                            <textarea id="demeritDescription" class="form-control" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="demeritEvidence">Upload Evidence (Optional)</label>
+                            <input type="file" id="demeritEvidence" class="form-control">
+                        </div>
+                        
+                        <button class="btn btn-primary" id="submitDemeritBtn">Submit Demerit</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reports Section -->
+            <div class="dashboard-section" id="clubReportsSection" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Generate Reports</div>
+                    </div>
+                    <div>
+                        <div class="form-group">
+                            <label for="reportType">Report Type</label>
+                            <select id="reportType" class="form-control">
+                                <option value="summary">Club Demerit Summary</option>
+                                <option value="student">Individual Student Report</option>
+                                <option value="monthly">Monthly Violation Report</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" id="studentReportGroup" style="display: none;">
+                            <label for="reportStudent">Select Student</label>
+                            <select id="reportStudent" class="form-control">
+                                <option value="">-- Select Student --</option>
+                                <option value="1001">Ali bin Ahmad (25DDT23F1001)</option>
+                                <option value="1002">Siti binti Rahman (25DDT23F1002)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reportDateRange">Date Range</label>
+                            <input type="text" id="reportDateRange" class="form-control" placeholder="Select date range">
+                        </div>
+                        
+                        <button class="btn btn-primary" id="generateReportBtn">Generate Report</button>
+                        <button class="btn btn-success" id="exportReportBtn" style="display: none;">Export as PDF</button>
+                        
+                        <div id="reportPreview" style="margin-top: 20px; display: none;">
+                            <!-- Report preview will be shown here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Dashboard -->
+    <div class="dashboard admin-view" id="adminDashboard" style="display: none;">
+        <div class="header">
+            <h1>DEMERIT System - Admin Panel</h1>
+            <div class="user-info">
+                <span>Welcome, <strong id="adminUserName">HEP Admin</strong></span>
+                <button class="logout-btn" id="adminLogoutBtn">Logout</button>
+            </div>
+        </div>
+        
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="active" data-section="admin-dashboard">Dashboard</li>
+                <li data-section="all-demerits">All Demerits</li>
+                <li data-section="manage-clubs">Manage Clubs</li>
+                <li data-section="system-settings">System Settings</li>
+                <li data-section="appeals">Appeals</li>
+            </ul>
+        </div>
+        
+        <div class="main-content">
+            <!-- Admin Dashboard Section -->
+            <div class="dashboard-section" id="adminDashboardSection">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Institution Overview</div>
+                    </div>
+                    <div>
+                        <p>Total Clubs: <strong>15</strong></p>
+                        <p>Active Demerit Cases: <strong>42</strong></p>
+                        <p>Students Near Threshold: <strong>12</strong></p>
+                        <p>Pending Appeals: <strong>5</strong></p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Recent Activity</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Club</th>
+                                <th>Student</th>
+                                <th>Violation</th>
+                                <th>Points</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Kelab Komputer</td>
+                                <td>Ali bin Ahmad</td>
+                                <td>Late attendance</td>
+                                <td>5</td>
+                                <td><span class="badge badge-warning">Warning</span></td>
+                            </tr>
+                            <tr>
+                                <td>Persatuan Bahasa</td>
+                                <td>Mei Ling</td>
+                                <td>Uniform violation</td>
+                                <td>10</td>
+                                <td><span class="badge badge-danger">Critical</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- All Demerits Section -->
+            <div class="dashboard-section" id="adminAllDemeritsSection" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">All Demerits</div>
+                        <div>
+                            <select id="adminClubFilter" class="form-control">
+                                <option value="">All Clubs</option>
+                                <option value="komputer">Kelab Komputer</option>
+                                <option value="bahasa">Persatuan Bahasa</option>
+                                <option value="sukan">Kelab Sukan</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Club</th>
+                                <th>Student</th>
+                                <th>Violation</th>
+                                <th>Points</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminDemeritsBody">
+                            <!-- Filled by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Manage Clubs Section -->
+            <div class="dashboard-section" id="adminManageClubsSection" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Manage Clubs</div>
+                        <button class="btn btn-primary" id="addClubBtn">Add New Club</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Club Name</th>
+                                <th>President</th>
+                                <th>Advisor</th>
+                                <th>Members</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clubsListBody">
+                            <tr>
+                                <td>Kelab Komputer</td>
+                                <td>Ali bin Ahmad</td>
+                                <td>Encik Hafiz</td>
+                                <td>45</td>
+                                <td>
+                                    <button class="btn btn-primary">Edit</button>
+                                    <button class="btn btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- System Settings Section -->
+            <div class="dashboard-section" id="adminSystemSettingsSection" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">System Settings</div>
+                    </div>
+                    <div>
+                        <h3>Demerit Point Settings</h3>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Violation Type</th>
+                                    <th>Points</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="violationTypesBody">
+                                <tr>
+                                    <td>Late Attendance</td>
+                                    <td><input type="number" value="5" class="form-control"></td>
+                                    <td><button class="btn btn-danger">Remove</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button class="btn btn-primary" id="addViolationTypeBtn">Add New Violation Type</button>
+                        
+                        <h3 style="margin-top: 30px;">Threshold Settings</h3>
+                        <div class="form-group">
+                            <label for="warningThreshold">Warning Threshold</label>
+                            <input type="number" id="warningThreshold" class="form-control" value="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="criticalThreshold">Critical Threshold</label>
+                            <input type="number" id="criticalThreshold" class="form-control" value="30">
+                        </div>
+                        <button class="btn btn-primary" id="saveThresholdsBtn">Save Thresholds</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Appeals Section -->
+            <div class="dashboard-section" id="adminAppealsSection" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Pending Appeals</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Club</th>
+                                <th>Demerit</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appealsListBody">
+                            <tr>
+                                <td>Ali bin Ahmad</td>
+                                <td>Kelab Komputer</td>
+                                <td>Late Attendance (5 points)</td>
+                                <td>Had valid reason</td>
+                                <td><span class="badge badge-warning">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-success">Approve</button>
+                                    <button class="btn btn-danger">Reject</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        const clubData = {
+            name: "Kelab Komputer",
+            members: [
+                { id: "1001", name: "Ali bin Ahmad", points: 15, status: "warning" },
+                { id: "1002", name: "Siti binti Rahman", points: 25, status: "critical" },
+                { id: "1003", name: "Ahmad bin Ismail", points: 5, status: "ok" }
+            ],
+            demerits: [
+                { studentId: "1001", studentName: "Ali bin Ahmad", date: "15/06/2024", violation: "Late attendance", points: 5 },
+                { studentId: "1002", studentName: "Siti binti Rahman", date: "10/06/2024", violation: "Uniform violation", points: 10 }
+            ]
+        };
+
+        const adminData = {
+            clubs: [
+                { id: "komputer", name: "Kelab Komputer", president: "Ali bin Ahmad", advisor: "Encik Hafiz", members: 45 },
+                { id: "bahasa", name: "Persatuan Bahasa", president: "Mei Ling", advisor: "Puan Aminah", members: 32 }
+            ],
+            allDemerits: [
+                { club: "Kelab Komputer", student: "Ali bin Ahmad", violation: "Late attendance", points: 5, date: "15/06/2024" },
+                { club: "Persatuan Bahasa", student: "Mei Ling", violation: "Uniform violation", points: 10, date: "10/06/2024" }
+            ]
+        };
+
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const clubDashboard = document.getElementById('clubDashboard');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const loginBtn = document.getElementById('loginBtn');
+        const clubRoleBtn = document.getElementById('clubRoleBtn');
+        const adminRoleBtn = document.getElementById('adminRoleBtn');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const clubLogoutBtn = document.getElementById('clubLogoutBtn');
+        const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+        const demeritRecordsBody = document.getElementById('demeritRecordsBody');
+        const adminDemeritsBody = document.getElementById('adminDemeritsBody');
+
+        // Current user
+        let currentUser = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load sample data
+            loadClubDemeritRecords();
+            loadAdminDemerits();
+            
+            // Setup event listeners
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Login role selection
+            clubRoleBtn.addEventListener('click', function() {
+                clubRoleBtn.classList.add('active');
+                adminRoleBtn.classList.remove('active');
+            });
+            
+            adminRoleBtn.addEventListener('click', function() {
+                adminRoleBtn.classList.add('active');
+                clubRoleBtn.classList.remove('active');
+            });
+            
+            // Login button
+            loginBtn.addEventListener('click', function() {
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value.trim();
+                const isAdmin = adminRoleBtn.classList.contains('active');
+                
+                if (username && password) {
+                    login(username, isAdmin);
+                } else {
+                    alert('Please enter both username and password');
+                }
+            });
+            
+            // Logout buttons
+            clubLogoutBtn.addEventListener('click', logout);
+            adminLogoutBtn.addEventListener('click', logout);
+            
+            // Sidebar navigation for club dashboard
+            document.querySelectorAll('#clubDashboard .sidebar-menu li').forEach(item => {
+                item.addEventListener('click', function() {
+                    const section = this.getAttribute('data-section');
+                    showClubSection(section);
+                });
+            });
+            
+            // Sidebar navigation for admin dashboard
+            document.querySelectorAll('#adminDashboard .sidebar-menu li').forEach(item => {
+                item.addEventListener('click', function() {
+                    const section = this.getAttribute('data-section');
+                    showAdminSection(section);
+                });
+            });
+            
+            // Report type change
+            document.getElementById('reportType').addEventListener('change', function() {
+                const type = this.value;
+                document.getElementById('studentReportGroup').style.display = 
+                    type === 'student' ? 'block' : 'none';
+            });
+            
+            // Club filter for admin
+            document.getElementById('adminClubFilter').addEventListener('change', function() {
+                loadAdminDemerits(this.value);
+            });
+        }
+
+        function login(username, isAdmin) {
+            currentUser = {
+                username: username,
+                isAdmin: isAdmin
+            };
+            
+            loginPage.style.display = 'none';
+            
+            if (isAdmin) {
+                document.getElementById('adminUserName').textContent = username;
+                adminDashboard.style.display = 'block';
+                showAdminSection('admin-dashboard');
+            } else {
+                document.getElementById('clubUserName').textContent = username;
+                clubDashboard.style.display = 'block';
+                showClubSection('dashboard');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            loginPage.style.display = 'flex';
+            clubDashboard.style.display = 'none';
+            adminDashboard.style.display = 'none';
+            usernameInput.value = '';
+            passwordInput.value = '';
+        }
+
+        function showClubSection(section) {
+            // Hide all sections
+            document.querySelectorAll('#clubDashboard .dashboard-section').forEach(sec => {
+                sec.style.display = 'none';
+            });
+            
+            // Show selected section
+            document.getElementById(`club${section.charAt(0).toUpperCase() + section.slice(1)}Section`).style.display = 'block';
+            
+            // Update active menu item
+            document.querySelectorAll('#clubDashboard .sidebar-menu li').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-section') === section) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        function showAdminSection(section) {
+            // Hide all sections
+            document.querySelectorAll('#adminDashboard .dashboard-section').forEach(sec => {
+                sec.style.display = 'none';
+            });
+            
+            // Show selected section
+            document.getElementById(`admin${section.charAt(0).toUpperCase() + section.slice(1)}Section`).style.display = 'block';
+            
+            // Update active menu item
+            document.querySelectorAll('#adminDashboard .sidebar-menu li').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-section') === section) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        function loadClubDemeritRecords() {
+            demeritRecordsBody.innerHTML = '';
+            
+            clubData.members.forEach(member => {
+                const row = document.createElement('tr');
+                
+                let statusBadge = '';
+                if (member.status === 'warning') {
+                    statusBadge = '<span class="badge badge-warning">Warning</span>';
+                } else if (member.status === 'critical') {
+                    statusBadge = '<span class="badge badge-danger">Critical</span>';
+                } else {
+                    statusBadge = '<span class="badge badge-success">OK</span>';
+                }
+                
+                row.innerHTML = `
+                    <td>${member.id}</td>
+                    <td>${member.name}</td>
+                    <td>${member.points}</td>
+                    <td>${clubData.demerits.find(d => d.studentId === member.id)?.date || '-'}</td>
+                    <td>${statusBadge}</td>
+                    <td>
+                        <button class="btn btn-primary">View</button>
+                    </td>
+                `;
+                
+                demeritRecordsBody.appendChild(row);
+            });
+        }
+
+        function loadAdminDemerits(clubFilter = '') {
+            adminDemeritsBody.innerHTML = '';
+            
+            const filteredDemerits = clubFilter 
+                ? adminData.allDemerits.filter(d => d.club.toLowerCase().includes(clubFilter.toLowerCase()))
+                : adminData.allDemerits;
+            
+            filteredDemerits.forEach(demerit => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${demerit.club}</td>
+                    <td>${demerit.student}</td>
+                    <td>${demerit.violation}</td>
+                    <td>${demerit.points}</td>
+                    <td>${demerit.date}</td>
+                    <td>
+                        <button class="btn btn-primary">View</button>
+                        <button class="btn btn-danger">Delete</button>
+                    </td>
+                `;
+                adminDemeritsBody.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>
